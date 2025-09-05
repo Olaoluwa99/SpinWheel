@@ -3,12 +3,15 @@ package com.lyh.spintest
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
@@ -16,7 +19,9 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -31,37 +36,72 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             SpinTestTheme {
-                val colors1 = remember {
+                //595f13
+                val colorsMainW = remember {
                     listOf(
-                        "380048",
-                        "2B003D",
-                        "40004A",
-                        "590058",
-                        "730067"
+                        "4f6d15",
+                        "4f7914",
+                        "6a8e1a",
+                        "779a1c"
                     ).map { it.toColor() }
                 }
 
-                val colors2 = remember {
+                val colorsMain = remember {
                     listOf(
-                        "F9A114",
-                        "FD7D1B",
-                        "F9901A",
-                        "F6A019",
-                        "EFC017"
+                        "779a1c",
+//                        "6a8e1a",
+//                        "4f7914",
+                        "4f6d15",
+                        "4f6d15",
+                        "4f6d15",
+                        "4d6e14"
                     ).map { it.toColor() }
                 }
 
                 val items = remember {
-                    List(8) { index ->
-                        val colors = if (index % 2 == 0) colors1 else colors2
+                    List(7) { index ->
+                        val colors = if (index % 2 == 0) colorsMain else colorsMain
 
                         SpinWheelItem(
                             colors = colors.toPersistentList()
                         ) {
-                            Text(
-                                text = "$$index",
-                                style = TextStyle(color = Color(0xFF4CAF50), fontSize = 20.sp)
-                            )
+                            when(index){
+                                0 -> Image(
+                                    painter = painterResource(R.drawable.item1),
+                                    contentDescription = "Image",
+                                    modifier = Modifier.size(60.dp)
+                                )
+                                1 -> Image(
+                                    painter = painterResource(R.drawable.item2),
+                                    contentDescription = "Image",
+                                    modifier = Modifier.size(60.dp)
+                                )
+                                2 -> Image(
+                                    painter = painterResource(R.drawable.item3),
+                                    contentDescription = "Image",
+                                    modifier = Modifier.size(60.dp)
+                                )
+                                3 -> Image(
+                                    painter = painterResource(R.drawable.item4),
+                                    contentDescription = "Image",
+                                    modifier = Modifier.size(60.dp)
+                                )
+                                4 -> Image(
+                                    painter = painterResource(R.drawable.item5),
+                                    contentDescription = "Image",
+                                    modifier = Modifier.size(60.dp)
+                                )
+                                5 -> Image(
+                                    painter = painterResource(R.drawable.item6),
+                                    contentDescription = "Image",
+                                    modifier = Modifier.size(60.dp)
+                                )
+                                6 -> Image(
+                                    painter = painterResource(R.drawable.item7),
+                                    contentDescription = "Image",
+                                    modifier = Modifier.size(60.dp)
+                                )
+                            }
                         }
 
                     }.toPersistentList()
@@ -70,9 +110,9 @@ class MainActivity : ComponentActivity() {
 
                 val spinState = rememberSpinWheelState(
                     items = items,
-                    backgroundImage = R.drawable.spin_wheel_background,
+                    backgroundImage = R.drawable.frame,
                     centerImage = R.drawable.spin_wheel_center,
-                    indicatorImage = R.drawable.spin_wheel_tick,
+                    indicatorImage = R.drawable.picker,
                     onSpinningFinished = null,
                 )
 
@@ -83,7 +123,7 @@ class MainActivity : ComponentActivity() {
                 ) {
 
 
-                    Box(modifier = Modifier.size(300.dp)) {
+                    Box(modifier = Modifier) {
                         SpinWheelComponent(spinState)
                     }
                     Spacer(modifier = Modifier.size(20.dp))
